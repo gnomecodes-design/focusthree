@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FocusThree — Daily Priority Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>FocusThree</h1>
+    <p>Pick only 3 high-impact tasks for today. Put everything else in the backlog.</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Add a Task</h2>
+      <form id="task-form">
+        <input type="text" id="task-input" placeholder="What needs doing?" required>
+        
+        <select id="impact-select" aria-label="Impact">
+          <option value="High Impact">High Impact</option>
+          <option value="Low Impact">Low Impact</option>
+        </select>
+
+        <select id="effort-select" aria-label="Effort">
+          <option value="Quick">Quick Effort</option>
+          <option value="Heavy">Heavy Effort</option>
+        </select>
+
+        <button type="submit" id="add-today-btn">Add to Today</button>
+        <button type="button" id="add-backlog-btn">Add to Backlog</button>
+      </form>
+      <p id="limit-message" class="badge" hidden>Focus limit reached (3/3). Complete a task or move one to Backlog first.</p>
+    </section>
+
+    <section class="card">
+      <h2>Today's Priorities (<span id="progress-text">0 / 3 Completed</span>)</h2>
+      <progress id="progress-bar" value="0" max="3"></progress>
+      <ul id="active-list"></ul>
+    </section>
+
+    <section class="card">
+      <h2>Later / Backlog</h2>
+      <ul id="backlog-list"></ul>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
